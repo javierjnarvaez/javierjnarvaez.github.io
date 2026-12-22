@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Javier Narvaez — Aerospace Engineering Portfolio</title>
+  <meta
+    name="description"
+    content="Aerospace Engineering portfolio of Javier Narvaez (ERAU '27) specializing in Astrodynamics, GNC, Mission Design & Trajectory Optimization, and Space Systems Engineering."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --navy-950: #071120;
+      --navy-900: #0b192c;
+      --navy-800: #132844;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --bg-canvas: #f8fafc;
+      --surface: #ffffff;
+      --accent-blue: #0284c7;
+      --accent-cyan: #38bdf8;
+      --accent-amber-soft: #fef3c7;
+      --accent-blue-soft: #e0f2fe;
+
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-display: "Space Grotesk", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 20px 45px rgba(7, 17, 32, 0.16);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      color: var(--slate-900);
+      background: var(--bg-canvas);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: var(--accent-blue); text-decoration: none; transition: color 0.2s ease; }
+    a:hover { color: #0369a1; }
+    .container { width: min(1160px, 92vw); margin: 0 auto; }
+
+    /* Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7, 17, 32, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+      gap: 1rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      color: #ffffff;
+      font-family: var(--font-display);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      font-size: 1.02rem;
+    }
+    .brand-mark {
+      display: inline-grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      color: #071120;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.6rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links a { color: #cbd5e1; font-size: 0.92rem; font-weight: 500; }
+    .nav-links a:hover { color: #ffffff; }
+    .nav-pill {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      background:
+        radial-gradient(circle at 82% 24%, rgba(56, 189, 248, 0.18), transparent 46%),
+        radial-gradient(circle at 12% 85%, rgba(217, 119, 6, 0.12), transparent 42%),
+        linear-gradient(160deg, var(--navy-950) 0%, var(--navy-900) 58%, var(--navy-800) 100%);
+      color: #f8fafc;
+      padding: 5.5rem 0 4.5rem;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+    }
+    .hero-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+      margin-bottom: 1rem;
+    }
+    .eyebrow::before { content: ""; width: 24px; height: 2px; background: var(--accent-cyan); }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.35rem, 4.4vw, 3.5rem);
+      line-height: 1.08;
+      margin: 0 0 1.15rem;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+    .hero-subtitle { font-size: 1.08rem; color: #cbd5e1; max-width: 60ch; margin: 0 0 1.85rem; }
+    .hero-subtitle strong { color: #ffffff; font-weight: 600; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-bottom: 2.5rem; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.78rem 1.35rem;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.94rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--accent-blue); color: #ffffff; }
+    .btn-primary:hover { background: #0369a1; color: #ffffff; }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      color: #f8fafc;
+      border-color: rgba(148, 163, 184, 0.32);
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.12); color: #ffffff; }
+    .hero-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      background: rgba(11, 25, 44, 0.72);
+      box-shadow: var(--shadow-lg);
+    }
+    .hero-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+    .hero-card-meta {
+      padding: 1rem 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: #cbd5e1;
+    }
+    .hero-card-meta span strong { color: #38bdf8; }
+    .metrics-strip {
+      position: relative;
+      margin-top: 3rem;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+    .metric-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: var(--radius-md);
+      padding: 1.05rem 1.15rem;
+    }
+    .metric-value {
+      font-family: var(--font-display);
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 0.2rem;
+    }
+    .metric-label { font-family: var(--font-mono); font-size: 0.75rem; color: #94a3b8; }
+
+    /* Sections */
+    .section { padding: 5rem 0; border-bottom: 1px solid var(--slate-200); }
+    .section-alt { background: var(--surface); }
+    .section-dark {
+      background: var(--navy-900);
+      color: #f8fafc;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.25rem;
+      margin-bottom: 2.75rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 2px solid var(--slate-200);
+    }
+    .section-dark .section-header { border-bottom-color: rgba(148, 163, 184, 0.2); }
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--accent-blue);
+      margin-bottom: 0.45rem;
+    }
+    .section-dark .section-kicker { color: var(--accent-cyan); }
+    .section-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+    .section-lead { margin: 0.5rem 0 0; color: var(--slate-600); max-width: 64ch; font-size: 0.98rem; }
+    .section-dark .section-lead { color: #cbd5e1; }
+
+    /* Filter Bar */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+    .filter-btn {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      padding: 0.5rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--slate-300);
+      background: var(--surface);
+      color: var(--slate-700);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .filter-btn:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
+    .filter-btn.active { background: var(--navy-900); color: #ffffff; border-color: var(--navy-900); }
+
+    /* Project Feature Cards */
+    .projects-stack { display: flex; flex-direction: column; gap: 3rem; }
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow 0.25s ease;
+    }
+    .project-card:hover { box-shadow: var(--shadow-md); }
+    .project-card.hidden { display: none; }
+    .project-layout { display: grid; grid-template-columns: 1.05fr 1.15fr; align-items: stretch; }
+    .project-card.reverse .project-layout { grid-template-columns: 1.15fr 1.05fr; }
+    .project-card.reverse .project-media { order: 2; }
+    .project-media {
+      position: relative;
+      background: var(--navy-950);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .project-media img { width: 100%; height: 100%; min-height: 290px; object-fit: cover; }
+    .media-caption {
+      padding: 0.65rem 1rem;
+      background: rgba(7, 17, 32, 0.92);
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: #94a3b8;
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .project-body {
+      padding: 2rem 2.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .project-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.85rem;
+    }
+    .project-num {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent-blue);
+      background: var(--accent-blue-soft);
+      padding: 0.22rem 0.58rem;
+      border-radius: 4px;
+    }
+    .project-course { font-family: var(--font-mono); font-size: 0.76rem; color: var(--slate-500); }
+    .project-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #92400e;
+      background: var(--accent-amber-soft);
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+    }
+    .project-body h3 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      line-height: 1.2;
+      margin: 0 0 0.5rem;
+      color: var(--slate-900);
+    }
+    .project-role { font-size: 0.9rem; font-weight: 600; color: var(--accent-blue); margin: 0 0 0.95rem; }
+    .project-summary { color: var(--slate-600); margin: 0 0 1.25rem; font-size: 0.96rem; }
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.7rem;
+      margin-bottom: 1.25rem;
+      padding: 0.95rem 1rem;
+      background: var(--slate-100);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--slate-200);
+    }
+    .spec-item { font-size: 0.83rem; }
+    .spec-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--slate-500);
+      margin-bottom: 0.15rem;
+    }
+    .spec-val { font-weight: 600; color: var(--slate-900); }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.2rem; }
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--slate-700);
+      background: #ffffff;
+      border: 1px solid var(--slate-300);
+      padding: 0.25rem 0.58rem;
+      border-radius: 999px;
+    }
+    .details-toggle {
+      align-self: flex-start;
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent-blue);
+      cursor: pointer;
+    }
+    .details-toggle:hover { color: #0369a1; }
+    .project-details {
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px dashed var(--slate-300);
+      display: none;
+    }
+    .project-details.open { display: block; }
+    .project-details ul { margin: 0; padding-left: 1.15rem; color: var(--slate-700); font-size: 0.91rem; }
+    .project-details li + li { margin-top: 0.45rem; }
+
+    /* Skills */
+    .skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.35rem; }
+    .skill-panel {
+      background: var(--bg-canvas);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+    }
+    .skill-panel h3 {
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      margin: 0 0 0.85rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--slate-200);
+      color: var(--navy-900);
+    }
+    .skill-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      font-size: 0.9rem;
+      color: var(--slate-700);
+    }
+    .skill-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; }
+    .skill-level { font-family: var(--font-mono); font-size: 0.72rem; color: var(--slate-500); white-space: nowrap; }
+
+    /* Credentials */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 1.8rem;
+    }
+    .info-card h3 { font-family: var(--font-display); font-size: 1.2rem; margin: 0 0 1.1rem; color: var(--navy-900); }
+    .cred-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.95rem; }
+    .cred-list li { padding-left: 0.95rem; border-left: 3px solid var(--accent-blue); }
+    .cred-title { display: block; font-weight: 600; color: var(--slate-900); font-size: 0.96rem; }
+    .cred-sub { display: block; font-size: 0.85rem; color: var(--slate-600); }
+    .org-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+    .org-pill {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 6px;
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      color: var(--slate-700);
+    }
+
+    /* Contact & Footer */
+    .contact-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 2rem; align-items: center; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 1.4rem; }
+    .contact-meta {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: var(--radius-md);
+      padding: 1.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: #cbd5e1;
+    }
+    .contact-meta div + div {
+      margin-top: 0.65rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .contact-meta span { color: #94a3b8; display: block; font-size: 0.72rem; text-transform: uppercase; }
+    footer { background: var(--navy-950); color: #94a3b8; padding: 1.6rem 0; font-size: 0.84rem; }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; }
+
+    @media (max-width: 960px) {
+      .hero-grid, .project-layout, .project-card.reverse .project-layout, .two-col, .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .project-card.reverse .project-media { order: 0; }
+      .metrics-strip, .skills-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .nav-links, .nav-pill { display: none; }
+      .metrics-strip, .skills-grid, .spec-grid { grid-template-columns: 1fr; }
+      .project-body { padding: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">JN</span>
+        <span>Javier Narvaez</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Technical Skills</a></li>
+        <li><a href="#credentials">Credentials</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <span class="nav-pill">ERAU '27 · Astrodynamics &amp; GNC</span>
+    </div>
+  </header>
+
+  <section id="top" class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Aerospace Engineering Portfolio</div>
+          <h1>Space Systems, Astrodynamics &amp; GNC Engineering</h1>
+          <p class="hero-subtitle">
+            I'm <strong>Javier Narvaez</strong>, an Aerospace Engineering undergraduate
+            (<strong>Astronautics Track</strong>, Minor in <strong>Computational Mathematics</strong>)
+            at Embry-Riddle Aeronautical University. I design spacecraft communications architectures,
+            programmatic MATLAB/Simulink attitude controllers, and orbital mission analyses.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">Explore Engineering Projects</a>
+            <a href="#skills" class="btn btn-ghost">Technical Stack</a>
+            <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <img src="img-allcing.jpg" alt="3U CubeSat spacecraft concept render for Project ALL-C-ING" />
+          <div class="hero-card-meta">
+            <span><strong>FEATURED:</strong> ALL-C-ING 3U SSA CubeSat</span>
+            <span>37,462 km · S-Band · PDR</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="metrics-strip">
+        <div class="metric-box">
+          <div class="metric-value">3U CubeSat</div>
+          <div class="metric-label">ALL-C-ING Comms &amp; Tracking Lead</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-value">Ansys STK L2</div>
+          <div class="metric-label">Level 1 &amp; Level 2 Master Certified</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-value">LVLH / 6-DOF</div>
+          <div class="metric-label">Programmatic MATLAB &amp; Simulink GNC</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-value">Spring 2027</div>
+          <div class="metric-label">B.S. Aerospace Eng. · ERAU</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Selected Engineering Work</div>
+          <h2>Projects &amp; Technical Case Studies</h2>
+          <p class="section-lead">
+            Five core aerospace projects spanning spacecraft preliminary design, closed-loop attitude
+            control, experimental system identification, orbital mission analysis, and structural FEA.
+          </p>
+        </div>
+        <div class="filter-bar" role="group" aria-label="Filter projects by discipline">
+          <button class="filter-btn active" data-filter="all">All (5)</button>
+          <button class="filter-btn" data-filter="space-systems">Space Systems</button>
+          <button class="filter-btn" data-filter="gnc">GNC &amp; Controls</button>
+          <button class="filter-btn" data-filter="astrodynamics">Astrodynamics</button>
+          <button class="filter-btn" data-filter="aero-structures">Aero &amp; Structures</button>
+        </div>
+      </div>
+
+      <div class="projects-stack">
+        <!-- Project 01 -->
+        <article class="project-card" data-category="space-systems astrodynamics">
+          <div class="project-layout">
+            <div class="project-media">
+              <img src="img-allcing.jpg" alt="Project ALL-C-ING 3U CubeSat concept visualization" />
+              <div class="media-caption">
+                <span>FIG 01 · 3U OPTICAL SSA CUBESAT</span>
+                <span>Concept Render · AE 427</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta-row">
+                <span class="project-num">PROJECT 01</span>
+                <span class="project-course">AE 427 · Senior Spacecraft Preliminary Design</span>
+                <span class="project-badge">Flagship Capstone</span>
+              </div>
+              <h3>Project ALL-C-ING (SENTINEL) — 3U SSA CubeSat</h3>
+              <p class="project-role">
+                Communications &amp; Tracking Engineer Lead · Structural &amp; Mechanics Team Member
+              </p>
+              <p class="project-summary">
+                End-to-end preliminary design of a 3U optical Space Situational Awareness (SSA)
+                CubeSat operating in an equatorial super-synchronous retrograde orbit for a 2-year
+                mission life, progressing from Mission Needs Document (MND) through SRR and PDR.
+              </p>
+              <div class="spec-grid">
+                <div class="spec-item">
+                  <span class="spec-label">Orbit Architecture</span>
+                  <span class="spec-val">~37,462 km alt · 12.32 hr · 179–180° inc</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">RF Downlink</span>
+                  <span class="spec-val">2.25 GHz S-Band · 2 Mbps QPSK · 2 W</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">Ground Segment</span>
+                  <span class="spec-val">AFSCN 13 m · 2 passes/day · 30 min contact</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">Key Deliverables</span>
+                  <span class="spec-val">SRR/PDR Decks · STK Link Budgets · CAD</span>
+                </div>
+              </div>
+              <div class="tag-row">
+                <span class="tag">Ansys STK</span>
+                <span class="tag">CATIA v5</span>
+                <span class="tag">SolidWorks</span>
+                <span class="tag">Inventor iLogic</span>
+                <span class="tag">NASA/SP-2011-3422</span>
+                <span class="tag">LaTeX</span>
+              </div>
+              <button class="details-toggle" aria-expanded="false" aria-controls="details-01">
+                + View Technical Breakdown
+              </button>
+              <div id="details-01" class="project-details">
+                <ul>
+                  <li>
+                    <strong>Weighted Trade Studies:</strong> Selected the EnduroSat S-Band Transceiver
+                    (PRT-STRSII-V1, 3.90 weighted score prioritizing bus/OBC integration) over
+                    NanoAvionics SRS-3/SRS-4 and IQ Spacecom XLink-S, and the ISISPACE L-Band GNSS
+                    Active Patch Antenna (4.25 weighted score, 1575.42 MHz) for navigation.
+                  </li>
+                  <li>
+                    <strong>RF &amp; Avionics Architecture:</strong> Integrated EnduroSat S-Band
+                    Wideband Antenna (&ge;5.0 dBi, 70° beamwidth, RHCP), WiRan S-Band Diplexer
+                    (2.5 W vacuum multipactor limit), and EnduroSat OBC II (32 GB flash, 40 krad TID)
+                    to store-and-dump onboard-processed RA/Dec centroids across 5.25 hr geometric
+                    visibility windows (&gt;5° elevation).
+                  </li>
+                  <li>
+                    <strong>Systems Engineering &amp; CAD:</strong> Authored PDR Interfaces and Risk
+                    Assessment chapters with a 5&times;5 Likelihood vs. Severity matrix (MIL-STD-882E),
+                    STK link budget scenarios (<code>link_budgets.sc</code>), multi-format antenna/diplexer
+                    CAD models, and an Inventor iLogic script (<code>generate_diplexer_inventor.iLogicVb</code>).
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 02 -->
+        <article class="project-card reverse" data-category="gnc astrodynamics">
+          <div class="project-layout">
+            <div class="project-media">
+              <img src="img-gnc.jpg" alt="Nadir-pointing satellite LVLH attitude control visualization" />
+              <div class="media-caption">
+                <span>FIG 02 · LVLH ATTITUDE CONTROL &amp; 6-DOF DYNAMICS</span>
+                <span>Concept Render · AE 434 / AE 426 / AE 323</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta-row">
+                <span class="project-num">PROJECT 02</span>
+                <span class="project-course">AE 434 · AE 426 · AE 323</span>
+                <span class="project-badge">GNC Core</span>
+              </div>
+              <h3>Spacecraft Attitude Dynamics &amp; Gravity-Gradient Control</h3>
+              <p class="project-role">GNC Modeling, Control Design &amp; Simulink Automation</p>
+              <p class="project-summary">
+                Multi-part spacecraft attitude control study for a nadir-pointing satellite in a
+                500 km circular orbit under gravity-gradient torque disturbance, paired with
+                programmatic MATLAB-to-Simulink model generation and 6-DOF rigid-body simulation.
+              </p>
+              <div class="spec-grid">
+                <div class="spec-item">
+                  <span class="spec-label">Control Objective</span>
+                  <span class="spec-val">Nadir-Pointing · LVLH Reference Frame</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">Orbit &amp; Disturbance</span>
+                  <span class="spec-val">500 km Circular · Gravity-Gradient Torque</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">Formulation</span>
+                  <span class="spec-val">Laplace Transfer Function Matrix (Roll/Yaw)</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">Workflow</span>
+                  <span class="spec-val">Programmatic Simulink Auto-Wire Scripts</span>
+                </div>
+              </div>
+              <div class="tag-row">
+                <span class="tag">MATLAB</span>
+                <span class="tag">Simulink</span>
+                <span class="tag">Attitude Kinematics</span>
+                <span class="tag">6-DOF Simulation</span>
+                <span class="tag">Control Systems</span>
+              </div>
+              <button class="details-toggle" aria-expanded="false" aria-controls="details-02">
+                + View Technical Breakdown
+              </button>
+              <div id="details-02" class="project-details">
+                <ul>
+                  <li>
+                    <strong>Coupled Roll/Yaw Control Design (AE 434):</strong> Derived input-output
+                    attitude dynamics in the Laplace domain mapping roll/yaw control torques
+                    (<code>u_roll(s)</code>, <code>u_yaw(s)</code>) to attitude angles
+                    (<code>&psi;(s)</code>, <code>&phi;(s)</code>) and evaluated closed-loop stability
+                    and disturbance rejection.
+                  </li>
+                  <li>
+                    <strong>Programmatic Simulink Architecture:</strong> Built automated MATLAB
+                    builder scripts (<code>AE434_Part2_Simulink_Generator.m</code>,
+                    <code>AE434_Project_Part2_AutoWire.m</code>,
+                    <code>AE434_Project_Part3_BuildSimulink.m</code>) to programmatically instantiate,
+                    wire, and execute reproducible <code>.slx</code> GNC models.
+                  </li>
+                  <li>
+                    <strong>Attitude &amp; 6-DOF Dynamics (AE 426 &amp; AE 323):</strong> Extended
+                    spacecraft dynamics modeling with dedicated MATLAB attitude kinematics scripts
+                    and full 6-DOF rigid-body simulation (<code>Example_6DOF.m</code>).
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 03 -->
+        <article class="project-card" data-category="gnc">
+          <div class="project-layout">
+            <div class="project-media">
+              <img src="img-controls.jpg" alt="Controls engineering workbench with oscilloscope sine sweep and embedded microcontroller" />
+              <div class="media-caption">
+                <span>FIG 03 · SYSTEM ID, HIL CONTROLS &amp; FFT ANALYSIS</span>
+                <span>Concept Render · AE 429 / AE 314 / EE 328</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta-row">
+                <span class="project-num">PROJECT 03</span>
+                <span class="project-course">AE 429 · AE 314 · EE 328</span>
+              </div>
+              <h3>Controls, System Identification &amp; Signal Processing</h3>
+              <p class="project-role">Experimental Controls, Embedded Hardware &amp; Spectral Analysis</p>
+              <p class="project-summary">
+                Experimental validation of dynamic systems bridging software simulation and physical
+                bench testing: Aquila 1 control project, sine-sweep frequency-response identification,
+                Arduino embedded control, MATLAB FFT spectral analysis, and RLC circuit characterization.
+              </p>
+              <div class="spec-grid">
+                <div class="spec-item">
+                  <span class="spec-label">Capstone Control</span>
+                  <span class="spec-val">Aquila 1 Final Control Project (AE 429)</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">System ID</span>
+                  <span class="spec-val">Sine Sweep Frequency Response Testing</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">Signal Analysis</span>
+                  <span class="spec-val">MATLAB Live Script FFT (<code>JNARVAEZ_FFT.mlx</code>)</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">Hardware Validation</span>
+                  <span class="spec-val">Arduino Control Rig &amp; EE 328 RLC Circuits</span>
+                </div>
+              </div>
+              <div class="tag-row">
+                <span class="tag">System Identification</span>
+                <span class="tag">FFT / Spectral Analysis</span>
+                <span class="tag">Arduino / C++</span>
+                <span class="tag">MATLAB Live Scripts</span>
+                <span class="tag">RLC Frequency Response</span>
+              </div>
+              <button class="details-toggle" aria-expanded="false" aria-controls="details-03">
+                + View Technical Breakdown
+              </button>
+              <div id="details-03" class="project-details">
+                <ul>
+                  <li>
+                    <strong>Experimental Controls (AE 429):</strong> Completed the
+                    <em>Aquila 1</em> final controls project alongside sine-sweep frequency-response
+                    system identification and an embedded Arduino control hardware report.
+                  </li>
+                  <li>
+                    <strong>Fourier Signal Processing (AE 314):</strong> Developed an interactive
+                    MATLAB Live Script (<code>JNARVAEZ_FFT.mlx</code>) and technical presentation to
+                    extract dominant frequency components and filter experimental aerodynamic datasets.
+                  </li>
+                  <li>
+                    <strong>Circuits &amp; Instrumentation (EE 328):</strong> Validated transient and
+                    frequency-domain responses of physical RLC networks in the laboratory, reinforcing
+                    hardware-level avionics and sensor conditioning fundamentals.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 04 -->
+        <article class="project-card reverse" data-category="astrodynamics space-systems">
+          <div class="project-layout">
+            <div class="project-media">
+              <img src="img-stk.jpg" alt="3D orbital trajectories and ground station access cones visualization" />
+              <div class="media-caption">
+                <span>FIG 04 · ORBIT PROPAGATION &amp; MISSION ACCESS</span>
+                <span>Concept Render · Ansys STK / AE 313</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta-row">
+                <span class="project-num">PROJECT 04</span>
+                <span class="project-course">AE 313 · Ansys STK Certification Suite</span>
+                <span class="project-badge">STK Level 2 Master</span>
+              </div>
+              <h3>Astrodynamics &amp; Ansys STK Mission Analysis</h3>
+              <p class="project-role">Ansys STK Level 1 &amp; Level 2 Master Certified Analyst</p>
+              <p class="project-summary">
+                Validated mission-engineering proficiency through both Ansys STK Level 1 and Level 2
+                Master certifications, paired with custom MATLAB astrodynamics solvers for two-body,
+                n-body, Keplerian orbital elements, and time-of-flight propagation.
+              </p>
+              <div class="spec-grid">
+                <div class="spec-item">
+                  <span class="spec-label">Certifications</span>
+                  <span class="spec-val">Ansys STK Level 1 &amp; Level 2 Master</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">Mission Modeling</span>
+                  <span class="spec-val">Orbit Propagation · Access · Link Budgets</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">Orbital Mechanics</span>
+                  <span class="spec-val">Two-Body · n-Body · Keplerian Time Solvers</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">Deliverables</span>
+                  <span class="spec-val">STK V12 Scenario Archive &amp; MATLAB Solvers</span>
+                </div>
+              </div>
+              <div class="tag-row">
+                <span class="tag">Ansys / AGI STK</span>
+                <span class="tag">Astrodynamics</span>
+                <span class="tag">Orbit Propagation</span>
+                <span class="tag">MATLAB</span>
+                <span class="tag">Access Analysis</span>
+              </div>
+              <button class="details-toggle" aria-expanded="false" aria-controls="details-04">
+                + View Technical Breakdown
+              </button>
+              <div id="details-04" class="project-details">
+                <ul>
+                  <li>
+                    <strong>Industry-Standard Certification:</strong> Earned both Ansys STK Level 1
+                    and Level 2 Master certifications (<code>STK_Cert_JavierNarvaez_V12</code>),
+                    demonstrating end-to-end scenario construction, constraint modeling, and access
+                    reporting.
+                  </li>
+                  <li>
+                    <strong>Analytical &amp; Numerical Astrodynamics (AE 313):</strong> Implemented
+                    orbital mechanics algorithms in MATLAB scripts and Live Scripts covering
+                    Keplerian state conversions, orbital propagation, and time-of-flight solutions.
+                  </li>
+                  <li>
+                    <strong>Mission Application:</strong> Directly applied STK modeling to Project
+                    ALL-C-ING's AFSCN contact schedules, geometric visibility windows, and S-band
+                    link budgets.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 05 -->
+        <article class="project-card" data-category="aero-structures">
+          <div class="project-layout">
+            <div class="project-media">
+              <img src="img-aero.jpg" alt="Canard delta wing test model inside wind tunnel with streamlines" />
+              <div class="media-caption">
+                <span>FIG 05 · WIND TUNNEL, VLM &amp; FEMAP FEA</span>
+                <span>Concept Render · AE 315 / AE 319 / AE 318</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta-row">
+                <span class="project-num">PROJECT 05</span>
+                <span class="project-course">AE 315 · AE 319 · AE 318</span>
+              </div>
+              <h3>Experimental Aerodynamics, VLM &amp; Structural FEA</h3>
+              <p class="project-role">Wind Tunnel Testing, Computational MATLAB &amp; FEMAP Modeling</p>
+              <p class="project-summary">
+                Multidisciplinary aerospace fundamentals combining Micaplex and supersonic wind
+                tunnel experiments, a custom MATLAB Vortex Lattice Method (VLM) wing solver, and
+                finite element structural modeling in FEMAP / MSC NASTRAN.
+              </p>
+              <div class="spec-grid">
+                <div class="spec-item">
+                  <span class="spec-label">Wind Tunnel Testing</span>
+                  <span class="spec-val">Canard Delta Wing (MWT) &amp; Supersonic (SWT)</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">Computational Aero</span>
+                  <span class="spec-val">MATLAB VLM Solver (<code>vortexLatticeAE319.m</code>)</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">Structural FEA</span>
+                  <span class="spec-val">FEMAP Model (<code>318_PROJECT.modfem</code>)</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">Data Reduction</span>
+                  <span class="spec-val">Aero Tare Correction &amp; Static Pressure Plots</span>
+                </div>
+              </div>
+              <div class="tag-row">
+                <span class="tag">FEMAP / NASTRAN</span>
+                <span class="tag">Vortex Lattice Method</span>
+                <span class="tag">Wind Tunnel Test</span>
+                <span class="tag">MATLAB</span>
+                <span class="tag">LaTeX</span>
+              </div>
+              <button class="details-toggle" aria-expanded="false" aria-controls="details-05">
+                + View Technical Breakdown
+              </button>
+              <div id="details-05" class="project-details">
+                <ul>
+                  <li>
+                    <strong>Experimental Aerodynamics Lab (AE 315):</strong> Executed close-coupled
+                    canard delta wing force-and-moment testing in low-speed and high angle-of-attack
+                    regimes (<code>LAB MWT</code>) with aero tare reduction, plus supersonic wind
+                    tunnel static pressure distribution analysis (<code>LAB SWT</code>).
+                  </li>
+                  <li>
+                    <strong>Vortex Lattice Method (AE 319):</strong> Implemented a modular MATLAB
+                    VLM suite (<code>vortexLatticeAE319.m</code>, <code>NACA4CamberLineG.m</code>,
+                    horseshoe vortex and spanwise load visualization scripts) to compute 3D wing
+                    aerodynamic performance.
+                  </li>
+                  <li>
+                    <strong>Structural FEA (AE 318):</strong> Built and analyzed aerospace structural
+                    cross-sections and beam assemblies in FEMAP (<code>318_PROJECT.modfem</code>,
+                    <code>318 PROJECT.pdf</code>, shear/moment calculations).
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Engineering Toolset</div>
+          <h2>Technical Skills &amp; Proficiencies</h2>
+          <p class="section-lead">
+            Software, simulation, CAD/FEA, and laboratory hardware capabilities applied across
+            spacecraft design, GNC modeling, and experimental testing.
+          </p>
+        </div>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-panel">
+          <h3>Space &amp; Mission Analysis</h3>
+          <ul class="skill-list">
+            <li><span>Ansys / AGI STK</span><span class="skill-level">L1 &amp; L2 Master</span></li>
+            <li><span>Orbit Propagation &amp; Access</span><span class="skill-level">Intermediate</span></li>
+            <li><span>RF Link Budgets (S-Band)</span><span class="skill-level">Intermediate</span></li>
+            <li><span>NASA/MIL-STD Risk Matrices</span><span class="skill-level">Applied</span></li>
+            <li><span>Requirements &amp; V&amp;V</span><span class="skill-level">Applied</span></li>
+          </ul>
+        </div>
+
+        <div class="skill-panel">
+          <h3>GNC, Code &amp; Simulation</h3>
+          <ul class="skill-list">
+            <li><span>MATLAB &amp; Live Scripts</span><span class="skill-level">Intermediate</span></li>
+            <li><span>Simulink (Programmatic)</span><span class="skill-level">Intermediate</span></li>
+            <li><span>Python (Automation/Data)</span><span class="skill-level">Beginner</span></li>
+            <li><span>C / C++ &amp; Arduino</span><span class="skill-level">Beginner</span></li>
+            <li><span>LaTeX Technical Typesetting</span><span class="skill-level">Proficient</span></li>
+          </ul>
+        </div>
+
+        <div class="skill-panel">
+          <h3>CAD &amp; Structural FEA</h3>
+          <ul class="skill-list">
+            <li><span>CATIA v5 (ASME Y14.5 GD&amp;T)</span><span class="skill-level">Intermediate</span></li>
+            <li><span>Autodesk Inventor &amp; iLogic</span><span class="skill-level">Intermediate</span></li>
+            <li><span>SolidWorks Assemblies</span><span class="skill-level">Intermediate</span></li>
+            <li><span>MSC NASTRAN / FEMAP</span><span class="skill-level">Beginner</span></li>
+            <li><span>Adobe Photoshop / Illustrator</span><span class="skill-level">Certified</span></li>
+          </ul>
+        </div>
+
+        <div class="skill-panel">
+          <h3>Fabrication &amp; Lab Test</h3>
+          <ul class="skill-list">
+            <li><span>FDM 3D Printing</span><span class="skill-level">Intermediate</span></li>
+            <li><span>Precision Metrology</span><span class="skill-level">Intermediate</span></li>
+            <li><span>Bench &amp; Shop Tooling</span><span class="skill-level">Intermediate</span></li>
+            <li><span>Manual Mill &amp; Lathe</span><span class="skill-level">Beginner</span></li>
+            <li><span>Wind Tunnel &amp; RLC Labs</span><span class="skill-level">Applied</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="credentials" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Background &amp; Recognition</div>
+          <h2>Education, Certifications &amp; Leadership</h2>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="info-card">
+          <h3>Education &amp; Certifications</h3>
+          <ul class="cred-list">
+            <li>
+              <span class="cred-title">B.S. in Aerospace Engineering (Astronautics Track)</span>
+              <span class="cred-sub">Embry-Riddle Aeronautical University · Daytona Beach, FL · Expected Spring 2027</span>
+            </li>
+            <li>
+              <span class="cred-title">Minor in Computational Mathematics</span>
+              <span class="cred-sub">Numerical analysis, differential equations, spectral methods, and MATLAB modeling</span>
+            </li>
+            <li>
+              <span class="cred-title">Ansys Systems Tool Kit (STK) Level 2 Master &amp; Level 1</span>
+              <span class="cred-sub">Verified mission design, orbit propagation, sensor/access, and link analysis</span>
+            </li>
+            <li>
+              <span class="cred-title">Adobe Certified Professional</span>
+              <span class="cred-sub">Visual communication &amp; technical graphics — Photoshop &amp; Illustrator</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <h3>Leadership, Organizations &amp; Languages</h3>
+          <ul class="cred-list">
+            <li>
+              <span class="cred-title">Vice President — Active Minds at ERAU</span>
+              <span class="cred-sub">Campus leadership, cross-functional event coordination, and student advocacy</span>
+            </li>
+            <li>
+              <span class="cred-title">Bilingual Communication</span>
+              <span class="cred-sub">Native / Fluent in English and Spanish</span>
+            </li>
+          </ul>
+
+          <div class="org-pills" aria-label="Aerospace and campus organizations">
+            <span class="org-pill">AIAA</span>
+            <span class="org-pill">SEDS</span>
+            <span class="org-pill">ERORA</span>
+            <span class="org-pill">ERPL</span>
+            <span class="org-pill">Eaglenauts</span>
+            <span class="org-pill">SHPE</span>
+            <span class="org-pill">EWB</span>
+            <span class="org-pill">SWISE</span>
+            <span class="org-pill">SGA</span>
+            <span class="org-pill">FBLA Collegiate</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section section-dark">
+    <div class="container">
+      <div class="contact-grid">
+        <div>
+          <div class="section-kicker">Open for Spring 2027 Entry-Level Roles</div>
+          <h2>Let's Connect</h2>
+          <p class="section-lead">
+            Seeking entry-level engineering roles in <strong>Astrodynamics</strong>,
+            <strong>Guidance, Navigation &amp; Control (GNC)</strong>,
+            <strong>Mission Design &amp; Trajectory Optimization</strong>, and
+            <strong>Space Systems Engineering</strong>—with a strong preference for the
+            Los Angeles / Southern California aerospace corridor.
+          </p>
+          <div class="contact-links">
+            <a href="mailto:javierjnarvaez@hotmail.com" class="btn btn-primary">Email Javier</a>
+            <a href="https://github.com/javierjnarvaez" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">GitHub Profile</a>
+          </div>
+        </div>
+
+        <div class="contact-meta">
+          <div>
+            <span>Email</span>
+            javierjnarvaez@hotmail.com
+          </div>
+          <div>
+            <span>GitHub</span>
+            github.com/javierjnarvaez
+          </div>
+          <div>
+            <span>Target Location</span>
+            Los Angeles / Southern California (Open to Relocation)
+          </div>
+          <div>
+            <span>Graduation</span>
+            Spring 2027 · Embry-Riddle Aeronautical University
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; 2026 Javier Narvaez · Aerospace Engineering Portfolio</span>
+      <span>Built for GitHub Pages · javierjnarvaez.github.io</span>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const filterButtons = document.querySelectorAll(".filter-btn");
+      const projectCards = document.querySelectorAll(".project-card");
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.dataset.filter;
+          filterButtons.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+
+          projectCards.forEach((card) => {
+            const categories = (card.dataset.category || "").split(" ");
+            if (target === "all" || categories.includes(target)) {
+              card.classList.remove("hidden");
+            } else {
+              card.classList.add("hidden");
+            }
+          });
+        });
+      });
+
+      const toggleButtons = document.querySelectorAll(".details-toggle");
+      toggleButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const panelId = btn.getAttribute("aria-controls");
+          const panel = document.getElementById(panelId);
+          if (!panel) return;
+          const isOpen = panel.classList.toggle("open");
+          btn.setAttribute("aria-expanded", String(isOpen));
+          btn.textContent = isOpen ? "− Hide Technical Breakdown" : "+ View Technical Breakdown";
+        });
+      });
+    });
+  </script>
+</body>
+</html>
